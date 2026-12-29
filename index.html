@@ -42,11 +42,13 @@
 
 
 
+
 <section class="panel hidden" id="game">
 <div class="stats"><span id="counter">DOMANDA 1 / 20</span><span id="score">PUNTEGGIO: 0</span></div>
 <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
 <div class="photo-wrap"><img class="photo-bg" id="photoBg" alt="" aria-hidden="true"><img class="photo-main" id="photo" alt="Immagine della domanda"></div>
 <div class="prompt" id="prompt">Secondo te, qual è la categoria?</div>
+<button class="restart" id="exitGame" style="margin:0 0 12px">ESCI</button>
 <div class="choices"><button class="choice" id="fem">FEMBOY</button><button class="choice" id="woman">DONNA</button></div>
 <div class="feedback" id="feedback" aria-live="polite"></div>
 <button class="next hidden" id="next">PROSSIMA IMMAGINE →</button>
@@ -166,7 +168,7 @@ $("fem").addEventListener("click",()=>choose("FEMBOY"));
 $("woman").addEventListener("click",()=>choose("DONNA"));
 $("next").addEventListener("click",advance);
 $("restart").addEventListener("click",showMenu);
-$("backMenu").addEventListener("click",showMenu);
+$("backMenu").addEventListener("click",showMenu); $("exitGame").addEventListener("click",showMenu);
 $("classicMode").addEventListener("click",()=>{selectMode("classic");startGame();});
 $("infiniteMode").addEventListener("click",()=>{selectMode("infinite");startGame();});
 selectMode("classic");
@@ -187,5 +189,3 @@ function setCropStyle(img, crop){
 function applyCrop(img,item){ setCropStyle(img,getCrop(item)); }
 
 
-</script>
-</body></html>
